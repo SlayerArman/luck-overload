@@ -1,10 +1,82 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 320.0
+@export var bullet_scene: PackedScene
+@onready var visuals: Node2D = $Visuals
 
-func _physics_process(_delta: float) -> void:
+@export_group("Dash Settings")
+@export var dash_speed: float = 950.0
+@export var dash_duration: float = 0.14
+@export var dash_cooldown: float = 0.6
+
+@onready var muzzle: Marker2D = $Visuals/Muzzle
+@onready var fire_timer: Timer = $FireTimer
+@onready var dash_timer: Timer = $DashTimer
+@onready var dash_cooldown_timer: Timer = $DashCooldownTimer
+
+var recoil_velocity: Vector2 = Vector2.ZERO
+var dash_direction: Vector2 = Vector2.ZERO
+var is_dashing: bool = false
+
+func _ready() -> void:
+	fire_timer.one_shot = true
+	dash_timer.one_shot = true
+	dash_cooldown_timer.one_shot = true
+
+func _physics_process(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = input_dir * move_speed
-	move_and_slide()
 	
-	look_at(get_global_mouse_position())
+	if Input.is_action_just_pressed("ui_page_up"):
+		GameManager.crank_level += 1
+		print("CRANK LEVEL: ", GameManager.crank_level)
+	
+	if Input.is_action_just_pressed("dash") and dash_cooldown_timer.is_stopped() and not is_dashing:
+		start_dash(input_dir)
+	
+	if is_dashing:
+		velocity = dash_direction * dash_speed
+	else:
+		recoil_velocity = recoil_velocity.lerp(Vector2.ZERO, 12.0 * delta)
+		velocity = (input_dir * GameManager.move_speed) + recoil_velocity
+	
+	move_and_slide()
+	visuals.look_at(get_global_mouse_position())
+	
+	if Input.is_action_pressed("shoot") and fire_timer.is_stopped():
+		shoot()
+
+func start_dash(input_dir: Vector2) -> void:
+	is_dashing = true
+	dash_direction = input_dir if input_dir != Vector2.ZERO else (get_global_mouse_position() - global_position).normalized()
+	
+	set_collision_mask_value(2, false)
+	modulate.a = 0.5
+	GameManager.add_trauma(0.18)
+	
+	dash_timer.start(dash_duration)
+	dash_cooldown_timer.start(dash_cooldown)
+	await dash_timer.timeout
+	
+	is_dashing = false
+	set_collision_mask_value(2, true)
+	modulate.a = 1.0
+
+func shoot() -> void:
+	if not bullet_scene:
+		return
+		
+	fire_timer.start(GameManager.fire_rate)
+	
+	var aim_dir: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	
+	for i in range(GameManager.multishot):
+		var bullet = bullet_scene.instantiate()
+		get_tree().current_scene.add_child(bullet)
+		bullet.global_position = muzzle.global_position
+		
+		var spread_rad: float = deg_to_rad(randf_range(-GameManager.spread_angle, GameManager.spread_angle)) if GameManager.multishot > 1 else 0.0
+		var final_dir: Vector2 = aim_dir.rotated(spread_rad)
+		bullet.direction = final_dir
+		bullet.rotation = final_dir.angle()
+	
+	recoil_velocity -= aim_dir * GameManager.recoil_force
+	GameManager.add_trauma(0.12)

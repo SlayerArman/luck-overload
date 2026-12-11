@@ -2,18 +2,39 @@
 
 [ext_resource type="Texture2D" uid="uid://3pq8pgad3nd2" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://c4a8n1muoahe2" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://nxt3btjp356d" path="res://scenes/bullet.tscn" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://5kpef0alkudh" path="res://scripts/shake_camera.gd" id="4_dqkch"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3vyb7"]
 radius = 26.019224
 
 [node name="Player" type="CharacterBody2D" unique_id=1661557885]
+collision_mask = 10
 script = ExtResource("1_g2els")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=897718992]
-scale = Vector2(0.393, 0.4)
-texture = ExtResource("1_3vyb7")
+bullet_scene = ExtResource("2_qhqgy")
+dash_duration = 0.2
+dash_cooldown = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=853463296]
 shape = SubResource("CircleShape2D_3vyb7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=18794969]
+script = ExtResource("4_dqkch")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=430727187]
+one_shot = true
+
+[node name="DashTimer" type="Timer" parent="." unique_id=8935834]
+one_shot = true
+
+[node name="DashCooldownTimer" type="Timer" parent="." unique_id=1833284108]
+one_shot = true
+
+[node name="Visuals" type="Node2D" parent="." unique_id=575908800]
+
+[node name="Muzzle" type="Marker2D" parent="Visuals" unique_id=2054322412]
+position = Vector2(28, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=897718992]
+scale = Vector2(0.393, 0.4)
+texture = ExtResource("1_3vyb7")

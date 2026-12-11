@@ -15,6 +15,10 @@ run/main_scene="uid://cli2elqf572er"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*uid://c1v2xy528ctqn"
+
 [display]
 
 window/size/viewport_width=1280
