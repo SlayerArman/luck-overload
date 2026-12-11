@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://cli2elqf572er"]
 
+[ext_resource type="Script" uid="uid://cn775ff7j01yp" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dsmg8m6gs0oju" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://djw4hvv8ni0u5" path="res://scenes/enemy.tscn" id="2_sugp2"]
 
 [node name="Main" type="Node2D" unique_id=1537349093]
+script = ExtResource("1_0wfyh")
+enemy_scene = ExtResource("2_sugp2")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=763100759]
 custom_minimum_size = Vector2(1920, 1080)
@@ -13,3 +17,7 @@ offset_bottom = 540.0
 color = Color(0.4212363, 0.43958926, 0.40768844, 1)
 
 [node name="Player" parent="." unique_id=1661557885 instance=ExtResource("1_o5qli")]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=252910574]
+wait_time = 1.2
+autostart = true

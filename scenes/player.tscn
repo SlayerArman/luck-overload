@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_3vyb7"]
 radius = 26.019224
 
-[node name="Player" type="CharacterBody2D" unique_id=1661557885]
+[node name="Player" type="CharacterBody2D" unique_id=1661557885 groups=["player"]]
 collision_mask = 10
 script = ExtResource("1_g2els")
 bullet_scene = ExtResource("2_qhqgy")
