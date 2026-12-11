@@ -37,7 +37,31 @@ func add_trauma(base_amount: float) -> void:
 	var crank_multiplier: float = 1.0 + (crank_level - 1) * 0.25
 	shake_requested.emit(base_amount * crank_multiplier)
 
+signal health_changed(current_hp: float, max_hp: float)
+signal player_died
+
+var max_hp: float = 100.0
+var current_hp: float = 100.0:
+	set(value):
+		current_hp = clampf(value, 0.0, max_hp)
+		health_changed.emit(current_hp, max_hp)
+		if current_hp <= 0.0:
+			player_died.emit()
+
+func damage_player(amount: float) -> void:
+	current_hp -= amount
+	add_trauma(0.4)
+
+func trigger_hitstop(duration: float = 0.03) -> void:
+	if crank_level < 4:
+		return
+	Engine.time_scale = 0.05
+	await get_tree().create_timer(duration, true, false, true).timeout
+	Engine.time_scale = 1.0
+
 func reset_stats() -> void:
+	max_hp = 100.0
+	current_hp = 100.0
 	crank_level = 1
 	current_xp = 0
 	xp_to_next = 5

@@ -11,6 +11,9 @@ radius = 26.019224
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
 radius = 110.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_qlg0r"]
+radius = 31.016125
+
 [node name="Player" type="CharacterBody2D" unique_id=1661557885 groups=["player"]]
 collision_mask = 10
 script = ExtResource("1_g2els")
@@ -48,5 +51,15 @@ collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MagnetArea" unique_id=1305379567]
 shape = SubResource("CircleShape2D_dqkch")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=646695044]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=344565584]
+shape = SubResource("CircleShape2D_qlg0r")
+
+[node name="InvulnTimer" type="Timer" parent="." unique_id=1855326615]
+one_shot = true
 
 [connection signal="area_entered" from="MagnetArea" to="." method="_on_magnet_area_area_entered"]

@@ -1,34 +1,171 @@
 [gd_scene format=3 uid="uid://c10echfg2ihcc"]
 
 [ext_resource type="Script" uid="uid://cnofbv1abp847" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://cjki17ijkeknt" path="res://assets/xp bar/health_empty.png" id="2_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://yftrtphh2nif" path="res://assets/xp bar/health_frame.png" id="3_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://blh8w6vn47tn1" path="res://assets/xp bar/health_filling.png" id="4_047uy"]
+[ext_resource type="Texture2D" uid="uid://b05r0x5u0q2vi" path="res://assets/xp bar/stamina_empty.png" id="5_047uy"]
+[ext_resource type="Texture2D" uid="uid://bwgf3kuixv6kq" path="res://assets/xp bar/stamina_filling.png" id="6_5pdws"]
+[ext_resource type="Texture2D" uid="uid://eurw281cm1wh" path="res://assets/xp bar/stamina_frame.png" id="6_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://cy2av2vdpbo7m" path="res://assets/chipstack.png" id="8_hd3ao"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i1j5"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mphia"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m4u7"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apjy4"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n1hp"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(0, 150, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eld54"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(150, 150, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3swnk"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(300, 150, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkknv"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(450, 150, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxdf7"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(0, 300, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5357l"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(150, 300, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iypfu"]
+atlas = ExtResource("8_hd3ao")
+region = Rect2(300, 300, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5pdws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i1j5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mphia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0m4u7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apjy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5n1hp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eld54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3swnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkknv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxdf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5357l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iypfu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="HUD" type="CanvasLayer" unique_id=925484829]
 script = ExtResource("1_ahhtf")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=290562129]
+[node name="GameOverPanel" type="ColorRect" parent="." unique_id=1148141813]
+process_mode = 3
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+color = Color(0.24780053, 0.24780053, 0.24780053, 0.85)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1249068437]
+[node name="CenterContainer" type="CenterContainer" parent="GameOverPanel" unique_id=513723100]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverPanel/CenterContainer" unique_id=100671539]
 layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1289004129]
+[node name="GameOverLabel" type="Label" parent="GameOverPanel/CenterContainer/VBoxContainer" unique_id=1052604475]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 36
+text = "SYSTEM OVERLOAD - YOU DIED"
 
-[node name="CrankLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=352081913]
+[node name="RestartButton" type="Button" parent="GameOverPanel/CenterContainer/VBoxContainer" unique_id=133839237]
+custom_minimum_size = Vector2(240, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "CRANK LEVEL: 1 / 11"
+text = "SPIN AGAIN (RESTART)"
 
-[node name="XpBar" type="TextureProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1855707540]
-custom_minimum_size = Vector2(360, 20)
+[node name="HpBar" type="TextureProgressBar" parent="." unique_id=730971000]
+offset_left = 14.0
+offset_top = 656.0
+offset_right = 374.0
+offset_bottom = 688.0
+scale = Vector2(1.5, 1.5)
+value = 100.0
+stretch_margin_left = 100
+stretch_margin_right = 1100
+texture_under = ExtResource("2_6fi6k")
+texture_over = ExtResource("3_uo2fv")
+texture_progress = ExtResource("4_047uy")
+
+[node name="XpBar" type="TextureProgressBar" parent="." unique_id=1855707540]
 clip_contents = true
-layout_mode = 2
+offset_left = 14.0
+offset_top = 615.0
+offset_right = 374.0
+offset_bottom = 647.0
+scale = Vector2(1.5, 1.5)
 max_value = 5.0
+texture_under = ExtResource("5_047uy")
+texture_over = ExtResource("6_hd3ao")
+texture_progress = ExtResource("6_5pdws")
+
+[node name="ChipTower" type="Control" parent="." unique_id=1534018411]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1320.0
+offset_top = 651.0
+offset_right = 1320.0
+offset_bottom = 651.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="TowerSprite" type="AnimatedSprite2D" parent="ChipTower" unique_id=1611641292]
+position = Vector2(-9, -11)
+sprite_frames = SubResource("SpriteFrames_5pdws")

@@ -8,6 +8,8 @@ extends CharacterBody2D
 @export var dash_duration: float = 0.14
 @export var dash_cooldown: float = 0.6
 
+@onready var hurtbox: Area2D = $Hurtbox
+@onready var invuln_timer: Timer = $InvulnTimer
 @onready var magnet_area: Area2D = $MagnetArea
 @onready var magnet_shape: CollisionShape2D = $MagnetArea/CollisionShape2D
 @onready var muzzle: Marker2D = $Visuals/Muzzle
@@ -23,6 +25,7 @@ func _ready() -> void:
 	fire_timer.one_shot = true
 	dash_timer.one_shot = true
 	dash_cooldown_timer.one_shot = true
+	invuln_timer.one_shot = true
 	
 	magnet_area.area_entered.connect(_on_magnet_area_entered)
 
@@ -43,6 +46,7 @@ func _physics_process(delta: float) -> void:
 		velocity = (input_dir * GameManager.move_speed) + recoil_velocity
 	
 	move_and_slide()
+	check_hurtbox_damage()
 	visuals.look_at(get_global_mouse_position())
 	
 	if Input.is_action_pressed("shoot") and fire_timer.is_stopped():
@@ -92,3 +96,17 @@ func _process(_delta: float) -> void:
 func _on_magnet_area_entered(area: Area2D) -> void:
 	if area.has_method("start_magnet"):
 		area.start_magnet(self)
+
+func check_hurtbox_damage() -> void:
+	if is_dashing or not invuln_timer.is_stopped():
+		return
+	
+	for body in hurtbox.get_overlapping_bodies():
+		if body.is_in_group("enemies"):
+			GameManager.damage_player(15.0)
+			invuln_timer.start(0.65)
+			
+			visuals.modulate = Color("#ff2a4b")
+			var tween = create_tween()
+			tween.tween_property(visuals, "modulate", Color.WHITE, 0.25)
+			break

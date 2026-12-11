@@ -8,6 +8,10 @@ extends Node2D
 
 func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
+	GameManager.crank_level_changed.connect(_on_crank_level_changed)
+
+func _on_crank_level_changed(new_level: int) -> void:
+	spawn_timer.wait_time = maxf(1.2 - (new_level - 1) * 0.085, 0.35)
 
 func _on_spawn_timer_timeout() -> void:
 	if not enemy_scene or not is_instance_valid(player):
