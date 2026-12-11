@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cn775ff7j01yp" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dsmg8m6gs0oju" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://djw4hvv8ni0u5" path="res://scenes/enemy.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c10echfg2ihcc" path="res://scenes/hud.tscn" id="4_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=1537349093]
 script = ExtResource("1_0wfyh")
@@ -21,3 +22,5 @@ color = Color(0.4212363, 0.43958926, 0.40768844, 1)
 [node name="SpawnTimer" type="Timer" parent="." unique_id=252910574]
 wait_time = 1.2
 autostart = true
+
+[node name="HUD" parent="." unique_id=925484829 instance=ExtResource("4_jyhfs")]

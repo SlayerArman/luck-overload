@@ -41,8 +41,8 @@ func flash_hit() -> void:
 func die() -> void:
 	if xp_gem_scene:
 		var gem = xp_gem_scene.instantiate()
-		get_tree().current_scene.add_child(gem)
 		gem.global_position = global_position
+		get_tree().current_scene.call_deferred("add_child", gem)
 	
 	GameManager.add_trauma(0.15)
 	queue_free()
