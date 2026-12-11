@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dsmg8m6gs0oju" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://djw4hvv8ni0u5" path="res://scenes/enemy.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c10echfg2ihcc" path="res://scenes/hud.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bk5h8und2otiw" path="res://scenes/slot_machine.tscn" id="5_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1537349093]
 script = ExtResource("1_0wfyh")
@@ -24,3 +25,5 @@ wait_time = 1.2
 autostart = true
 
 [node name="HUD" parent="." unique_id=925484829 instance=ExtResource("4_jyhfs")]
+
+[node name="Slot Machine" parent="." unique_id=1561282517 instance=ExtResource("5_tbgi4")]

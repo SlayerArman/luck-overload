@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bk5h8und2otiw"]
+
+[ext_resource type="Script" uid="uid://dgvx5cdgk6h56" path="res://scripts/slot_machine.gd" id="1_xixe3"]
+
+[node name="Slot Machine" type="CanvasLayer" unique_id=1561282517]
+process_mode = 3
+script = ExtResource("1_xixe3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=644120626]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1960697921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ColorRect/CenterContainer" unique_id=858468105]
+custom_minimum_size = Vector2(560, 340)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/CenterContainer/PanelContainer" unique_id=207058774]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer" unique_id=169506969]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1079002014]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "LUCK OVERLOAD!! SPINNING..."
+
+[node name="ReelsBox" type="HBoxContainer" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=636091708]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Reel1" type="Button" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ReelsBox" unique_id=762421159]
+custom_minimum_size = Vector2(150, 90)
+layout_mode = 2
+disabled = true
+
+[node name="Reel2" type="Button" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ReelsBox" unique_id=12953591]
+custom_minimum_size = Vector2(150, 90)
+layout_mode = 2
+disabled = true
+
+[node name="Reel3" type="Button" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ReelsBox" unique_id=1473502340]
+custom_minimum_size = Vector2(150, 90)
+layout_mode = 2
+disabled = true
+
+[node name="ResultDescLabel" type="Label" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1870143797]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1290826034]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="AcceptButton" type="Button" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1758820756]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "CRANK IT! (ACCEPT)"
+
+[node name="RerollButton" type="Button" parent="ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1951611744]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "PUSH LUCK (REROLL)"

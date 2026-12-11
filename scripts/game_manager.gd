@@ -51,3 +51,63 @@ func reset_stats() -> void:
 	multishot = 1
 	spread_angle = 6.0
 	magnet_radius = 110.0
+
+const UPGRADES: Array[Dictionary] = [
+	{
+		"id": "mega_bullets",
+		"icon": "BIG",
+		"title": "CANNONBALLS [11]",
+		"desc": "Bullet Size +120% & Damage +80%"
+	},
+	{
+		"id": "minigun",
+		"icon": "FAST",
+		"title": "TRIGGER MELTDOWN [11]",
+		"desc": "Fire Rate x2.2 & Recoil +75%"
+	},
+	{
+		"id": "shotgun_chaos",
+		"icon": "MULTI",
+		"title": "BARREL EXPLOSION [11]",
+		"desc": "+3 Extra Bullets & Wider Spread"
+	},
+	{
+		"id": "railgun_knockback",
+		"icon": "YEET",
+		"title": "GRAVITY HAMMER [11]",
+		"desc": "Knockback +250% & Bullet Speed +40%"
+	},
+	{
+		"id": "black_hole_magnet",
+		"icon": "PULL",
+		"title": "BLACK HOLE POCKETS [11]",
+		"desc": "Magnet Radius +180% & Move Speed +25%"
+	},
+	{
+		"id": "jetpack_recoil",
+		"icon": "ZOOM",
+		"title": "JETPACK RECOIL [11]",
+		"desc": "Recoil +300% & Fire Rate +50%"
+	}
+]
+
+func apply_upgrade(upgrade_id: String) -> void:
+	match upgrade_id:
+		"mega_bullets":
+			bullet_size *= 1.8
+			bullet_damage *= 1.8
+		"minigun":
+			fire_rate = maxf(fire_rate * 0.45, 0.03)
+			recoil_force *= 1.75
+		"shotgun_chaos":
+			multishot += 3
+			spread_angle = minf(spread_angle + 8.0, 45.0)
+		"railgun_knockback":
+			knockback_force *= 2.5
+			bullet_speed *= 1.4
+		"black_hole_magnet":
+			magnet_radius *= 2.2
+			move_speed *= 1.25
+		"jetpack_recoil":
+			recoil_force *= 3.0
+			fire_rate = maxf(fire_rate * 0.65, 0.03)
