@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://3pq8pgad3nd2" path="res://icon.svg" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://d2wdtg00m1i42" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://cdglcn203ta32" path="res://scenes/xp_gem.tscn" id="2_4ra3w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
 radius = 22.0
@@ -10,6 +11,7 @@ radius = 22.0
 collision_layer = 2
 collision_mask = 11
 script = ExtResource("1_md0e3")
+xp_gem_scene = ExtResource("2_4ra3w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=964680143]
 modulate = Color(1, 0.23137255, 0.36078432, 1)

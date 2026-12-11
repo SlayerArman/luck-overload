@@ -8,6 +8,8 @@ extends CharacterBody2D
 @export var dash_duration: float = 0.14
 @export var dash_cooldown: float = 0.6
 
+@onready var magnet_area: Area2D = $MagnetArea
+@onready var magnet_shape: CollisionShape2D = $MagnetArea/CollisionShape2D
 @onready var muzzle: Marker2D = $Visuals/Muzzle
 @onready var fire_timer: Timer = $FireTimer
 @onready var dash_timer: Timer = $DashTimer
@@ -21,6 +23,8 @@ func _ready() -> void:
 	fire_timer.one_shot = true
 	dash_timer.one_shot = true
 	dash_cooldown_timer.one_shot = true
+	
+	magnet_area.area_entered.connect(_on_magnet_area_entered)
 
 func _physics_process(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -80,3 +84,11 @@ func shoot() -> void:
 	
 	recoil_velocity -= aim_dir * GameManager.recoil_force
 	GameManager.add_trauma(0.12)
+
+func _process(_delta: float) -> void:
+	if magnet_shape.shape is CircleShape2D:
+		magnet_shape.shape.radius = GameManager.magnet_radius
+
+func _on_magnet_area_entered(area: Area2D) -> void:
+	if area.has_method("start_magnet"):
+		area.start_magnet(self)

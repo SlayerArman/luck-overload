@@ -8,6 +8,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_3vyb7"]
 radius = 26.019224
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+radius = 110.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1661557885 groups=["player"]]
 collision_mask = 10
 script = ExtResource("1_g2els")
@@ -38,3 +41,12 @@ position = Vector2(28, 0)
 [node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=897718992]
 scale = Vector2(0.393, 0.4)
 texture = ExtResource("1_3vyb7")
+
+[node name="MagnetArea" type="Area2D" parent="." unique_id=1201823836]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MagnetArea" unique_id=1305379567]
+shape = SubResource("CircleShape2D_dqkch")
+
+[connection signal="area_entered" from="MagnetArea" to="." method="_on_magnet_area_area_entered"]

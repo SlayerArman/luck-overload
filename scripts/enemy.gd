@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var xp_gem_scene: PackedScene
+
 @export var max_hp: float = 30.0
 @export var move_speed: float = 165.0
 
@@ -37,6 +39,10 @@ func flash_hit() -> void:
 	tween.tween_property(sprite, "modulate", Color("#ff3b5c"), 0.1)
 
 func die() -> void:
+	if xp_gem_scene:
+		var gem = xp_gem_scene.instantiate()
+		get_tree().current_scene.add_child(gem)
+		gem.global_position = global_position
+	
 	GameManager.add_trauma(0.15)
 	queue_free()
-	
