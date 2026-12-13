@@ -4,49 +4,91 @@ extends CharacterBody2D
 
 @export var max_hp: float = 30.0
 @export var move_speed: float = 165.0
+@export var attack_range: float = 95.0
+@export var attack_cooldown: float = 1.4
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var hp: float
 var knockback_velocity: Vector2 = Vector2.ZERO
 var target: Node2D = null
 
+var is_hurt: bool = false
+var is_attacking: bool = false
+var attack_timer: float = 0.0
+
 func _ready() -> void:
 	hp = max_hp
 	target = get_tree().get_first_node_in_group("player")
+	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.play("running")
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(target):
 		return
-	
+
+	if attack_timer > 0.0:
+		attack_timer -= delta
+
 	knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 8.0 * delta)
-	
-	var dir: Vector2 = (target.global_position - global_position).normalized()
-	velocity = (dir * move_speed) + knockback_velocity
+
+	var to_target: Vector2 = target.global_position - global_position
+	var dist: float = to_target.length()
+	var dir: Vector2 = to_target.normalized()
+
+	if dir.x != 0.0:
+		sprite.flip_h = dir.x < 0.0
+
+	if not is_hurt and not is_attacking and dist <= attack_range and attack_timer <= 0.0:
+		start_attack()
+
+	var current_speed: float = 0.0 if is_attacking else move_speed
+	velocity = (dir * current_speed) + knockback_velocity
 	move_and_slide()
+
+	if not is_hurt and not is_attacking and sprite.animation != "running":
+		sprite.play("running")
+
+func start_attack() -> void:
+	is_attacking = true
+	attack_timer = attack_cooldown
+	sprite.play("attack")
 
 func take_damage(amount: float, impulse: Vector2) -> void:
 	hp -= amount
 	knockback_velocity += impulse
 	flash_hit()
-	
+
 	if hp <= 0.0:
 		die()
+		return
+
+	is_attacking = false
+	is_hurt = true
+	sprite.play("hurt")
+
+func _on_animation_finished() -> void:
+	if sprite.animation == "hurt":
+		is_hurt = false
+		sprite.play("running")
+	elif sprite.animation == "attack":
+		is_attacking = false
+		sprite.play("running")
 
 func flash_hit() -> void:
 	sprite.modulate = Color(3.0, 3.0, 3.0, 1.0)
-	var tween = create_tween()
-	tween.tween_property(sprite, "modulate", Color("#ff3b5c"), 0.1)
+	var tween := create_tween()
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.1)
 
 func die() -> void:
 	spawn_death_particles()
 	GameManager.trigger_hitstop(0.025)
-	
+
 	if xp_gem_scene:
 		var gem = xp_gem_scene.instantiate()
 		gem.global_position = global_position
 		get_tree().current_scene.call_deferred("add_child", gem)
-	
+
 	GameManager.add_trauma(0.18)
 	queue_free()
 
@@ -63,6 +105,6 @@ func spawn_death_particles() -> void:
 	particles.initial_velocity_max = 320.0
 	particles.scale_amount_min = 4.0
 	particles.scale_amount_max = 8.0
-	particles.color = Color("#ff3b5c")
+	particles.color = Color("ffffffff")
 	get_tree().current_scene.add_child(particles)
 	get_tree().create_timer(0.5).timeout.connect(particles.queue_free)

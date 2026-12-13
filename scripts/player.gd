@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var bullet_scene: PackedScene
 @onready var visuals: Node2D = $Visuals
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 @export_group("Dash Settings")
 @export var dash_speed: float = 950.0
@@ -20,6 +21,7 @@ extends CharacterBody2D
 var recoil_velocity: Vector2 = Vector2.ZERO
 var dash_direction: Vector2 = Vector2.ZERO
 var is_dashing: bool = false
+var is_hurt: bool = false
 
 func _ready() -> void:
 	fire_timer.one_shot = true
@@ -28,6 +30,8 @@ func _ready() -> void:
 	invuln_timer.one_shot = true
 	
 	magnet_area.area_entered.connect(_on_magnet_area_entered)
+	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -47,10 +51,31 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	check_hurtbox_damage()
-	visuals.look_at(get_global_mouse_position())
+	
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	visuals.look_at(mouse_pos)
+	
+	sprite.flip_h = mouse_pos.x < global_position.x
+	
+	update_animation(input_dir)
 	
 	if Input.is_action_pressed("shoot") and fire_timer.is_stopped():
 		shoot()
+
+func update_animation(input_dir: Vector2) -> void:
+	if is_hurt:
+		return
+	
+	if input_dir.length() > 0.1 or is_dashing:
+		if sprite.animation != "running":
+			sprite.play("running")
+	else:
+		if sprite.animation != "idle":
+			sprite.play("idle")
+
+func _on_animation_finished() -> void:
+	if sprite.animation == "hurt":
+		is_hurt = false
 
 func start_dash(input_dir: Vector2) -> void:
 	is_dashing = true
@@ -106,7 +131,10 @@ func check_hurtbox_damage() -> void:
 			GameManager.damage_player(15.0)
 			invuln_timer.start(0.65)
 			
-			visuals.modulate = Color("#ff2a4b")
-			var tween = create_tween()
-			tween.tween_property(visuals, "modulate", Color.WHITE, 0.25)
+			is_hurt = true
+			sprite.play("hurt")
+			
+			sprite.modulate = Color("#ff2a4b")
+			var tween := create_tween()
+			tween.tween_property(sprite, "modulate", Color.WHITE, 0.25)
 			break
