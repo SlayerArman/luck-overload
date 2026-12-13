@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bwgf3kuixv6kq" path="res://assets/xp bar/stamina_filling.png" id="6_5pdws"]
 [ext_resource type="Texture2D" uid="uid://eurw281cm1wh" path="res://assets/xp bar/stamina_frame.png" id="6_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://cy2av2vdpbo7m" path="res://assets/chipstack.png" id="8_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://buefov6017cnc" path="res://assets/xp chip.png" id="9_0i1j5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0i1j5"]
 atlas = ExtResource("8_hd3ao")
@@ -169,3 +170,8 @@ size_flags_vertical = 8
 [node name="TowerSprite" type="AnimatedSprite2D" parent="ChipTower" unique_id=1611641292]
 position = Vector2(-9, -11)
 sprite_frames = SubResource("SpriteFrames_5pdws")
+
+[node name="Green Chip" type="Sprite2D" parent="." unique_id=966300726]
+position = Vector2(33.000004, 635)
+scale = Vector2(0.15817152, 0.15817152)
+texture = ExtResource("9_0i1j5")

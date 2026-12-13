@@ -9,6 +9,13 @@ extends CharacterBody2D
 @export var dash_duration: float = 0.14
 @export var dash_cooldown: float = 0.6
 
+@export_group("Arena Bounds")
+@export var arena_left: float = -950.0
+@export var arena_right: float = 950.0
+@export var arena_top: float = -550.0
+@export var arena_bottom: float = 500.0
+@export var wall_padding: float = 16.0
+
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var invuln_timer: Timer = $InvulnTimer
 @onready var magnet_area: Area2D = $MagnetArea
@@ -28,6 +35,8 @@ func _ready() -> void:
 	dash_timer.one_shot = true
 	dash_cooldown_timer.one_shot = true
 	invuln_timer.one_shot = true
+	
+	global_position = _clamp_to_arena(global_position)
 	
 	magnet_area.area_entered.connect(_on_magnet_area_entered)
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -50,6 +59,14 @@ func _physics_process(delta: float) -> void:
 		velocity = (input_dir * GameManager.move_speed) + recoil_velocity
 	
 	move_and_slide()
+	
+	var clamped_pos: Vector2 = _clamp_to_arena(global_position)
+	if clamped_pos.x != global_position.x:
+		recoil_velocity.x = 0.0
+	if clamped_pos.y != global_position.y:
+		recoil_velocity.y = 0.0
+	global_position = clamped_pos
+	
 	check_hurtbox_damage()
 	
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -61,6 +78,12 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("shoot") and fire_timer.is_stopped():
 		shoot()
+
+func _clamp_to_arena(pos: Vector2) -> Vector2:
+	return Vector2(
+		clampf(pos.x, arena_left + wall_padding, arena_right - wall_padding),
+		clampf(pos.y, arena_top + wall_padding, arena_bottom - wall_padding)
+	)
 
 func update_animation(input_dir: Vector2) -> void:
 	if is_hurt:

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c10echfg2ihcc" path="res://scenes/hud.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bk5h8und2otiw" path="res://scenes/slot_machine.tscn" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://djie8tx0mvobv" path="res://assets/2D_TopDown_Tileset_Casino_1024x512.png" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://bhgyddjkvhx4n" path="res://assets/bg music.mp3" id="7_o6xl0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
 texture = ExtResource("6_tefeu")
@@ -1273,3 +1274,8 @@ autostart = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1245336091]
 environment = SubResource("Environment_1vivr")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1818694657]
+stream = ExtResource("7_o6xl0")
+volume_db = 1.0
+autoplay = true
