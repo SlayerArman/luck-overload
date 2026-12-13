@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 func _on_player_died() -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = true
-	game_over_label.text = "SYSTEM OVERLOAD!\nMAX CRANK REACHED: %d / 11" % GameManager.crank_level
+	game_over_label.text = "SYSTEM OVERLOAD!" % GameManager.crank_level
 	game_over_panel.visible = true
 
 func _on_restart_pressed() -> void:

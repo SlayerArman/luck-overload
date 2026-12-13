@@ -144,9 +144,13 @@ shape = SubResource("CircleShape2D_3vyb7")
 position = Vector2(-1.9999999, -2)
 scale = Vector2(0.46666667, 0.46666667)
 sprite_frames = SubResource("SpriteFrames_1vivr")
-animation = &"hurt"
+animation = &"idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=18794969]
+limit_left = -950
+limit_top = -550
+limit_right = 950
+limit_bottom = 500
 script = ExtResource("4_dqkch")
 
 [node name="FireTimer" type="Timer" parent="." unique_id=430727187]

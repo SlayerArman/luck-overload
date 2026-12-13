@@ -7,6 +7,12 @@ extends CharacterBody2D
 @export var attack_range: float = 95.0
 @export var attack_cooldown: float = 1.4
 
+@export var arena_left: float = -950.0
+@export var arena_right: float = 950.0
+@export var arena_top: float = -550.0
+@export var arena_bottom: float = 500.0
+@export var wall_padding: float = 32.0
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var hp: float
@@ -20,6 +26,9 @@ var attack_timer: float = 0.0
 func _ready() -> void:
 	hp = max_hp
 	target = get_tree().get_first_node_in_group("player")
+	
+	global_position = _clamp_to_arena(global_position)
+	
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("running")
 
@@ -45,9 +54,17 @@ func _physics_process(delta: float) -> void:
 	var current_speed: float = 0.0 if is_attacking else move_speed
 	velocity = (dir * current_speed) + knockback_velocity
 	move_and_slide()
+	
+	global_position = _clamp_to_arena(global_position)
 
 	if not is_hurt and not is_attacking and sprite.animation != "running":
 		sprite.play("running")
+
+func _clamp_to_arena(pos: Vector2) -> Vector2:
+	return Vector2(
+		clampf(pos.x, arena_left + wall_padding, arena_right - wall_padding),
+		clampf(pos.y, arena_top + wall_padding, arena_bottom - wall_padding)
+	)
 
 func start_attack() -> void:
 	is_attacking = true
@@ -86,7 +103,7 @@ func die() -> void:
 
 	if xp_gem_scene:
 		var gem = xp_gem_scene.instantiate()
-		gem.global_position = global_position
+		gem.global_position = _clamp_to_arena(global_position)
 		get_tree().current_scene.call_deferred("add_child", gem)
 
 	GameManager.add_trauma(0.18)
@@ -103,8 +120,8 @@ func spawn_death_particles() -> void:
 	particles.spread = 180.0
 	particles.initial_velocity_min = 120.0
 	particles.initial_velocity_max = 320.0
-	particles.scale_amount_min = 4.0
-	particles.scale_amount_max = 8.0
+	particles.scale_amount_min = 2.0
+	particles.scale_amount_max = 4.0
 	particles.color = Color("ffffffff")
 	get_tree().current_scene.add_child(particles)
 	get_tree().create_timer(0.5).timeout.connect(particles.queue_free)

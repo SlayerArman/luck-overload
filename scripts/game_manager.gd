@@ -13,6 +13,12 @@ var crank_level: int = 1:
 var current_xp: int = 0
 var xp_to_next: int = 5
 
+const ARENA_LEFT: float = -950.0
+const ARENA_RIGHT: float = 950.0
+const ARENA_TOP: float = -550.0
+const ARENA_BOTTOM: float = 500.0
+const ARENA_RECT := Rect2(ARENA_LEFT, ARENA_TOP, ARENA_RIGHT - ARENA_LEFT, ARENA_BOTTOM - ARENA_TOP)
+
 var move_speed: float = 320.0
 var fire_rate: float = 0.2
 var bullet_speed: float = 750.0
@@ -30,6 +36,7 @@ func add_xp(amount: int) -> void:
 		current_xp -= xp_to_next
 		xp_to_next = int(xp_to_next * 1.45) + 3
 		crank_level += 1
+		heal_player(50.0)
 		level_up_triggered.emit(crank_level)
 	xp_changed.emit(current_xp, xp_to_next)
 
@@ -47,6 +54,9 @@ var current_hp: float = 100.0:
 		health_changed.emit(current_hp, max_hp)
 		if current_hp <= 0.0:
 			player_died.emit()
+
+func heal_player(amount: float) -> void:
+	current_hp += amount
 
 func damage_player(amount: float) -> void:
 	current_hp -= amount
